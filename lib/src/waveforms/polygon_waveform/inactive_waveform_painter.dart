@@ -24,6 +24,7 @@ class PolygonInActiveWaveformPainter extends InActiveWaveformPainter {
       ..style = style
       ..color = color
       ..isAntiAlias = false
+      ..strokeWidth = dpr > 1 ? 1.01 : 1.0
       ..shader = gradient?.createShader(
         Rect.fromLTWH(0, 0, size.width, size.height),
       );
