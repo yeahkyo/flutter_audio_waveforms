@@ -36,6 +36,7 @@ class PolygonWaveform extends AudioWaveform {
     super.showActiveWaveform = true,
     super.absolute = false,
     super.invert = false,
+    super.dpr = 1.0,
   });
 
   /// active waveform color
@@ -82,6 +83,7 @@ class _PolygonWaveformState extends AudioWaveformState<PolygonWaveform> {
               gradient: widget.inactiveGradient,
               waveformAlignment: waveformAlignment,
               sampleWidth: sampleWidth,
+              dpr: widget.dpr,
             ),
           ),
         ),

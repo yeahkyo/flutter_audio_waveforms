@@ -14,6 +14,7 @@ abstract class WaveformPainter extends CustomPainter {
     required this.waveformAlignment,
     required this.sampleWidth,
     required this.style,
+    this.dpr = 1.0,
   });
 
   /// Samples that are used to paint the waveform.
@@ -33,6 +34,9 @@ abstract class WaveformPainter extends CustomPainter {
 
   /// The style of the waveform.
   final PaintingStyle style;
+
+  /// Device Pixel Ratio 
+  final double dpr;
 }
 
 /// A Painter class that all other ActiveWaveform Painters extend to.
@@ -109,6 +113,7 @@ abstract class InActiveWaveformPainter extends WaveformPainter {
     PaintingStyle style = PaintingStyle.stroke,
     this.borderWidth = 0.0,
     this.borderColor = opaqueBlack,
+    super.dpr = 1.0,
   }) : super(
           samples: samples,
           color: color,

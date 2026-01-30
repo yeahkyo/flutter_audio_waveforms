@@ -37,6 +37,7 @@ abstract class AudioWaveform extends StatefulWidget {
     required this.showActiveWaveform,
     this.absolute = false,
     this.invert = false,
+    this.dpr = 1.0,
   })  : assert(
           debugMaxandElapsedDuration(
             maxDuration,
@@ -97,6 +98,9 @@ abstract class AudioWaveform extends StatefulWidget {
   /// Alignment of the waveform in the canvas.
   @protected
   final WaveformAlignment waveformAlignment;
+
+  /// Device pixel ratio
+  final double dpr;
 
   @override
   AudioWaveformState<AudioWaveform> createState();

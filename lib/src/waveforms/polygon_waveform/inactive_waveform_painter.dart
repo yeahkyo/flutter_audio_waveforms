@@ -9,6 +9,7 @@ class PolygonInActiveWaveformPainter extends InActiveWaveformPainter {
   PolygonInActiveWaveformPainter({
     super.color = Colors.white,
     super.gradient,
+    super.dpr = 1.0,
     required super.samples,
     required super.waveformAlignment,
     required super.style,
@@ -22,6 +23,7 @@ class PolygonInActiveWaveformPainter extends InActiveWaveformPainter {
     final paint = Paint()
       ..style = style
       ..color = color
+      ..isAntiAlias = false
       ..shader = gradient?.createShader(
         Rect.fromLTWH(0, 0, size.width, size.height),
       );
@@ -29,7 +31,7 @@ class PolygonInActiveWaveformPainter extends InActiveWaveformPainter {
     final path = Path();
 
     for (var i = 0; i < samples.length; i++) {
-      final x = sampleWidth * i;
+      final x = (sampleWidth * i * dpr).round() / dpr;
       final y = samples[i];
 
       if (i == samples.length - 1) {
