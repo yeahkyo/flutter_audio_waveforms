@@ -847,6 +847,7 @@ class PolygonWaveformExample extends StatelessWidget {
       activeGradient: waveformCustomizations.activeGradient,
       showActiveWaveform: waveformCustomizations.showActiveWaveform,
       style: waveformCustomizations.style,
+      dpr: MediaQuery.of(context).devicePixelRatio, 
     );
   }
 }
